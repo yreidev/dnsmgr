@@ -830,6 +830,25 @@ class DeployHelper
                     'show' => 'type==0',
                     'required' => true,
                 ],
+                'sync_cert' => [
+                    'name' => '同步到面板证书库',
+                    'type' => 'radio',
+                    'options' => [
+                        '1' => '是（推荐）',
+                        '0' => '否，仅部署网站文件',
+                    ],
+                    'note' => '开启后会在面板证书列表中创建或更新对应证书记录，并复用记录ID。',
+                    'show' => 'type==0',
+                    'value' => '1',
+                ],
+                'certificate_id' => [
+                    'name' => '面板证书ID（可选）',
+                    'type' => 'input',
+                    'placeholder' => '留空则自动创建并保存证书ID',
+                    'note' => '填写后将更新并复用指定证书记录，多个网站可共用同一条记录。',
+                    'show' => 'type==0&&sync_cert==1',
+                    'validator' => 'digits',
+                ],
             ],
         ],
         'ratpanel' => [
